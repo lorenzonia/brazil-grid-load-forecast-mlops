@@ -124,11 +124,11 @@ O workflow `.github/workflows/mlops_pipeline.yml` executa diariamente às **15:0
 | :--- | :--- |
 | `AWS_ACCESS_KEY_ID` | Chave de acesso IAM com permissão de leitura/escrita no bucket S3 |
 | `AWS_SECRET_ACCESS_KEY` | Chave secreta IAM correspondente |
-| `AWS_REGION` | Região AWS do bucket (ex.: `us-east-1`, `sa-east-1`) |
-| `AWS_BUCKET_NAME` | Nome do bucket S3 do Data Lake V2 |
-| `AWS_S3_PREFIX_V2` | Prefixo de pasta no S3 (ex.: `energia_brasil_v2`) |
-| `SMTP_SERVER` | Servidor SMTP (ex.: `smtp.gmail.com`) |
-| `SMTP_PORT` | Porta SMTP (`587` para STARTTLS ou `465` para SSL) |
+| `AWS_REGION` | Região AWS do bucket |
+| `AWS_BUCKET_NAME` | Nome do bucket S3 |
+| `AWS_S3_PREFIX_V2` | Prefixo de pasta no S3 |
+| `SMTP_SERVER` | Servidor SMTP  |
+| `SMTP_PORT` | Porta SMTP |
 | `EMAIL_REMETENTE` | Endereço de e-mail remetente |
 | `EMAIL_SENHA` | Senha de aplicativo (App Password) do provedor SMTP |
 | `EMAIL_DESTINATARIO` | Destinatário(s) separados por vírgula |
