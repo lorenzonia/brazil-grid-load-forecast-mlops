@@ -4,7 +4,7 @@ Pipeline autônomo de **previsão horária de carga elétrica** e **auditoria te
 
 Desenvolvido por **Anderson Martins Lorenzoni** no âmbito do **Projeto Integrador II — Curso Superior de Tecnologia em Eletrônica Industrial (IFSC)**.
 
-> 🌐 **Portal Interativo (GitHub Pages):** `https://lorenzonia.github.io/brazil-grid-load-forecast-mlops/` *(atualizado automaticamente todos os dias via GitHub Actions)*
+> 🌐 **Portal Interativo (GitHub Pages):** `https://lorenzonia.github.io/IFSC/` *(atualizado automaticamente todos os dias via GitHub Actions)*
 
 ---
 
