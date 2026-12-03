@@ -1,0 +1,95 @@
+name: Pipeline MLOps V2.0 Nacional (ONS + IBGE + Open-Meteo)
+
+on:
+  schedule:
+    # Execução diária automática às 15:00 UTC (12:00 BRT)
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      atualizar_ibge:
+        description: "Forçar recálculo completo das malhas nas APIs SIDRA/IBGE (Script 0)?"
+        required: false
+        default: false
+        type: boolean
+      allow_bootstrap_memoria:
+        description: "Permitir criar Memória Congelada S3 do zero (usar apenas no 1º bootstrap)?"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: mlops-v2-nacional-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  executar_pipeline:
+    name: Executar Pipeline MLOps V2.0 (Scripts 0 a 3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Executar pipeline completo (0 -> 1 -> 2 -> 3)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ secrets.AWS_REGION }}
+          AWS_BUCKET_NAME: ${{ secrets.AWS_BUCKET_NAME }}
+          AWS_S3_PREFIX_V2: ${{ secrets.AWS_S3_PREFIX_V2 }}
+          ONS_SUBSISTEMA: TODAS
+          GERAR_PNG_TODAS_UFS: "true"
+          ATUALIZAR_IBGE: ${{ inputs.atualizar_ibge || false }}
+          ALLOW_BOOTSTRAP_MEMORIA: ${{ inputs.allow_bootstrap_memoria || false }}
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
+          EMAIL_SENHA: ${{ secrets.EMAIL_SENHA }}
+          EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}
+        run: |
+          python 0_config_polos_ibge_v2.py
+          python 1_auto_cross_data_v2.py
+          python 2_analise_geracao_v2.py
+          python 3_notificador_smtp_v2.py
+
+      - name: Preparar artefato estático do GitHub Pages
+        run: |
+          mkdir -p public
+          cp DATA_SET_V2/index.html public/index.html
+          cp DATA_SET_V2/*.png public/ 2>/dev/null || true
+
+      - name: Publicar artefato do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  publicar_pages:
+    name: Deploy GitHub Pages
+    needs: executar_pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

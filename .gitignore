@@ -1,0 +1,42 @@
+# =============================================================================
+# GOVERNANÇA GIT - MLOPS MOTOR PREDITIVO V2.0 NACIONAL
+# Objetivo: Manter o repositório público focado apenas em código-fonte.
+# Dados, caches, credenciais e caminhos locais ficam fora do versionamento.
+# =============================================================================
+
+# 1. Data Lake local, dados V1 e artefatos gerados
+DATA_SET/
+DATA_SET_V2/
+public/
+CARROSSEL_LINKEDIN*/
+
+# 2. Configurações locais, credenciais e variáveis de ambiente (Segurança Crítica)
+config_local.json
+.env
+.env.*
+.aws/
+*.pem
+*.key
+
+# 3. Caches do Python e artefatos de compilação/testes
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 4. Ambientes virtuais e configurações locais de IDE
+venv/
+env/
+.venv/
+.vscode/
+
+# 5. Arquivos temporários e lixo de sistema operacional
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

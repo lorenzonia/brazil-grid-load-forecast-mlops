@@ -1,0 +1,15 @@
+{
+  "_comentario": "Copie este arquivo para config_local.json (ignorado pelo Git) para rodar localmente sem expor credenciais.",
+  "AWS_ACCESS_KEY_ID": "",
+  "AWS_SECRET_ACCESS_KEY": "",
+  "AWS_DEFAULT_REGION": "us-east-2",
+  "AWS_BUCKET_NAME": "",
+  "AWS_S3_PREFIX_V2": "energia_brasil_v2",
+  "ONS_SUBSISTEMA": "TODAS",
+  "GERAR_PNG_TODAS_UFS": "true",
+  "SMTP_SERVER": "smtp.gmail.com",
+  "SMTP_PORT": "587",
+  "EMAIL_REMETENTE": "",
+  "EMAIL_SENHA": "",
+  "EMAIL_DESTINATARIO": ""
+}
